@@ -41,7 +41,7 @@ School of Computer Science and Technology · Turing cohort · Full-time, campus-
 
 **Apr 2025 – Sep 2025**
 
-Research project: **[Random Forest-Based Outlier Detection for Mixed-Type Tabular Data (RFOD)](../Artificial_Intelegence/RFOD.md)**
+Research project: **[Random Forest-Based Outlier Detection for Mixed-Type Tabular Data (RFOD)](../Research/RFOD/RFOD.md)**
 
 - Co-developed and evaluated an unsupervised outlier-detection method that uses [random forests](../Artificial_Intelegence/Random_Forest.md) to reconstruct each feature from the remaining features and flags discrepancies between observed and reconstructed values.
 - Refactored the Python prototype and reworked memory allocation and data layout to improve runtime and memory efficiency.
@@ -49,12 +49,20 @@ Research project: **[Random Forest-Based Outlier Detection for Mixed-Type Tabula
 - Proposed adaptive forest pruning that caches each tree’s validation predictions and reuses them to evaluate different forest sizes.
 - Evaluated outlier rankings on mixed-type tabular data using precision-at-k curves and explored extensions to [time-series data](../Time_Series/TSFM.md).
 - Drafted the algorithm and complexity-analysis sections of the paper.
+- Standardized score and label outputs for comparisons with competing detectors. Used precision-at-k and cell-level reconstruction errors to investigate ranking failures, and compared feature-scoring and pruning variants.
+- Constructed a 48-step pre-failure labeling window for SCANIA and excluded the final 48 steps of normal vehicle trajectories where the outcome could not be confirmed. Compared record-level detection with vehicle-level evaluation.
+- Built record- and loan-level delinquency experiments on loans with 14 monthly reports. Adding first- and second-order differences raised record-level RFOD F1 from 0.043 to 0.226 and AUROC from 0.524 to 0.663. At the loan level, mean-only features gave a higher F1 than adding minima and maxima (0.208 vs. 0.167).
+- Built the RFOD baseline as a CS5344 teaching assistant. Preprocessed four source tables, produced three score tables, and joined anomaly scores to ground-truth labels by ID for evaluation.
+- Implemented classification and regression forests in C++, exposed them via Cython, and parallelized tree construction with OpenMP. Replaced per-tree sample copies with row indices, changed training storage to column-major, corrected noncontiguous inputs at the Python–C++ boundary, and benchmarked against scikit-learn on Pima.
+- Replaced per-tree validation sampling with a shared validation set in the Python RFOD prototype. On nine KDD features, pruning took 19–91× less time, including 91.3× for the service feature.
+- Reused encoded inputs and retained only the observed-class probability from each tree. The revised Python prototype handled 2,543,040 KDD test records with 41 features in one batch after the earlier implementation had required batching.
+- In the project benchmark, RFOD achieved mean AUROC 0.8745, AUC-PR 0.7348, and F1 0.7412. Its mean AUROC rank was 1.80 across 15 public tabular datasets. See the [experiment archive](../Research/RFOD/RFOD.md) for benchmark and profiling details.
 
 ### 新加坡国立大学（NUS）· 研究实习生
 
 **2025 年 4 月 – 2025 年 9 月**
 
-研究方向：**[面向混合类型表格数据的随机森林异常检测（RFOD）](../Artificial_Intelegence/RFOD.md)**
+研究方向：**[面向混合类型表格数据的随机森林异常检测（RFOD）](../Research/RFOD/RFOD.md)**
 
 - 参与设计一种无监督异常检测方法：用[随机森林](../Artificial_Intelegence/Random_Forest.md)根据其他特征重建目标特征，再通过观测值与重建值之间的偏差识别异常。
 - 重构 Python 原型，重新设计内存分配和数据布局，改善运行时间与内存使用效率。
@@ -62,6 +70,14 @@ Research project: **[Random Forest-Based Outlier Detection for Mixed-Type Tabula
 - 提出自适应剪枝方案，在验证集上缓存每棵树的预测，评估不同保留树数时复用预测结果。
 - 在混合类型表格数据上用 precision-at-k 曲线评估异常排序，并探索向[时间序列数据](../Time_Series/TSFM.md)扩展。
 - 负责论文中的算法描述与复杂度分析部分。
+- 统一 RFOD 与基线的分数和标签输出，结合 precision-at-k 和单元格重建误差定位排序失误，并对比评分与剪枝变体。
+- 为 SCANIA 定义故障前 48 步的预警窗口，去掉无法确认结果的正常车辆末尾 48 步，并对照逐条记录和整车的评估结果。
+- 对每笔有 14 份月报的贷款，分别构建逐月和整笔贷款的拖欠检测实验。加入一阶、二阶差分后，逐月检测的 RFOD F1 从 0.043 升至 0.226，AUROC 从 0.524 升至 0.663。按整笔贷款汇总时，只用均值比加入最小值和最大值效果更好，F1 分别为 0.208 和 0.167。
+- 担任 CS5344 助教，搭建 RFOD baseline，预处理 4 张输入表，生成 3 张异常分数表，再按 ID 关联真实标签用于评估。
+- 用 C++ 实现分类和回归森林，通过 Cython 暴露接口，并用 OpenMP 按树并行建树。以行索引替代逐树样本副本，将训练数据改为按列存储，修正 Python 传入非连续数组时的预测错误，并在 Pima 上与 scikit-learn 做对照。
+- 将 Python RFOD 中每棵树分别取验证样本的做法改为共用验证集。KDD 的 9 个特征上，剪枝阶段提速约 19–91 倍，其中 service 特征为 91.3 倍。
+- 共用编码后的输入数据，逐树只保留实际类别的概率，使此前需分批运行的 KDD 测试集可一次处理 2,543,040 条记录、41 个特征。
+- 在项目基准的汇总表中，RFOD 的平均 AUROC 为 0.8745、AUC-PR 为 0.7348、F1 为 0.7412。在 15 个公开表格数据集上的 AUROC 平均排名为 1.80。实验设置与计时见 [RFOD 实验档案](../Research/RFOD/RFOD.md)。
 
 ### Publication
 

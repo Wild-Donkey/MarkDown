@@ -1,5 +1,7 @@
 # 计划
 
+[科研项目](Research/Research.md)
+
 ## 前期
 
 前期 (NOIp之前) 计划分为四个阶段

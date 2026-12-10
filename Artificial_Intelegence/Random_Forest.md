@@ -153,7 +153,7 @@ Let $t$ denote the numbers of trees, $h$ the maximum tree height, $M$ and $m$ th
 
 In RFOD, $n$ features modeled independently by a dedicated random forest. Thus, the total training complexity is $O(tmn^2 \log m)$, and prediction complexity is $O(tmn \log m)$.
 
-See [RFOD 的异常评分、剪枝和实验记录](RFOD.md) for the project-specific method and implementation.
+See [RFOD 的异常评分、剪枝和实验记录](../Research/RFOD/RFOD.md) for the project-specific method and implementation.
 
 ## Acceleration by Distributed Learning
 
